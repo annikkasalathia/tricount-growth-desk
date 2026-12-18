@@ -54,7 +54,12 @@ See `reports/sample/` for both.
   the words around the topic (the star rating breaks a tie), and files complaints about
   another app apart from complaints about this one. `data/eval_reviews.json` holds 16 reviews
   labelled by hand; every findings report prints how many the tagger got right. The rules
-  were tuned on those 16, so the score on new reviews will be lower.
+  were tuned on those 16, so the score on new reviews will be lower. It was: the first full
+  live run (1,265 reviews) showed short keywords matching inside longer words ("rent" in
+  "current", "ski" in "asking"), which inflated the flat and trip counts, and an unhappy
+  Splitwise review saying "there are free apps like Tricount" filed as a complaint about
+  Tricount. Both are fixed, and the 15 reviews from that run's check sample are now a second
+  labelled set in `data/eval_fresh.json`.
 - **Causes are leads, not conclusions.** The analyst lists every possible cause it finds.
   In the sample week it finds three for one cost increase. Choosing between them is a
   person's job, and the proposed test is how to find out.
@@ -86,7 +91,7 @@ are not kept. Keyword tagging works best on English reviews; use `--llm` for the
 - **Everything in `data/` is invented.** It is not Tricount's or anyone's real data. The
   sample reviews and competitor snapshots use placeholder names ("Our app", "Sample app A",
   "Sample app B") so that no invented review is attributed to a real product.
-- The calculations, the experiment rules, the tagging, the review parser and a full run are covered by 26 tests.
+- The calculations, the experiment rules, the tagging, the review parser and a full run are covered by 28 tests.
 - The live review fetch has run once (18 December 2026): it returned 100 Tricount reviews
   and nothing for the other apps. The fetch now retries and lists every app and country it
   tried at the end of the report, so a gap is visible. The live App Store lookup and the

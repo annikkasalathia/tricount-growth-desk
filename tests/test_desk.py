@@ -84,8 +84,19 @@ class Voice(unittest.TestCase):
 
     def test_hand_labelled_reviews_stay_mostly_right(self):
         import findings
-        right, n = findings.accuracy()
-        self.assertGreaterEqual(min(right.values()), n - 2)
+        for right, n in findings.accuracy().values():
+            self.assertGreaterEqual(min(right.values()), n - 2)
+
+    def test_short_words_do_not_match_inside_longer_words(self):
+        t = voice.tag("In its current state it keeps asking me to stop.", rating=1, app="Tricount")
+        self.assertEqual(t["occasion"], [])          # no "rent" in current, no "ski" in asking
+        self.assertIn("flat", voice.tag("We split the rent.", rating=5, app="X")["occasion"])
+
+    def test_pointing_to_a_better_app_is_not_a_complaint_about_it(self):
+        t = voice.tag("Now they want money. There are free apps like Tricount.", rating=1,
+                      app="Splitwise")
+        self.assertEqual(t["about_other"], [])
+        self.assertIn("tricount: price", t["prefers_other"])
 
     def test_bad_model_answer_falls_back_to_rules(self):
         t = voice.tag("Free and fair for our flat.", llm=lambda prompt: "not json")
