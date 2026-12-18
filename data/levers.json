@@ -1,0 +1,16 @@
+{
+  "_note": "Every number here is an assumption to be replaced with real data. Sizes are extra monthly active users in millions. 'chance' is the chance the lever works at all.",
+  "goal": 6.0,
+  "base": [
+    {"name": "Paid media (case: about 3.4M at EUR 1.77 each)", "low": 3.1, "likely": 3.4, "high": 3.6},
+    {"name": "Organic growth (case: 1.0M to 2.6M)", "low": 1.0, "likely": 1.8, "high": 2.6}
+  ],
+  "levers": [
+    {"name": "Invitation loop: K from 0.225 to 0.30", "chance": 0.35, "low": 0.2, "likely": 0.47, "high": 0.9},
+    {"name": "CRM reactivation of newly consented users", "chance": 0.5, "low": 0.15, "likely": 0.4, "high": 0.8},
+    {"name": "Paid budget moved to cheapest retained users", "chance": 0.6, "low": 0.1, "likely": 0.25, "high": 0.4},
+    {"name": "ASO and comparison pages", "chance": 0.4, "low": 0.05, "likely": 0.2, "high": 0.4},
+    {"name": "Partnerships", "chance": 0.3, "low": 0.05, "likely": 0.15, "high": 0.4},
+    {"name": "Rounds: a monthly occasion for regular groups", "chance": 0.2, "low": 0.1, "likely": 0.25, "high": 1.0}
+  ]
+}

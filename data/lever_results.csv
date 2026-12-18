@@ -1,0 +1,12 @@
+market,culture,lever,test,mechanism,treated_n,treated_active,control_n,control_active,cost_eur
+Market A,settle-up,CRM reactivation,Split the bill fairly,plain benefit,90000,8100,10000,600,9000
+Market A,settle-up,CRM reactivation,Always know whose round it is,reciprocity,90000,5850,10000,600,9000
+Market A,settle-up,CRM reactivation,Whose time is it to shine?,curiosity gap,90000,6300,10000,600,9000
+Market B,rounds,CRM reactivation,Split the bill fairly,plain benefit,60000,4200,7000,420,6000
+Market B,rounds,CRM reactivation,Always know whose round it is,reciprocity,60000,5700,7000,420,6000
+Market B,rounds,CRM reactivation,Whose time is it to shine?,curiosity gap,60000,6300,7000,420,6000
+Market A,settle-up,Referral loop,Invite prompt at group creation,prompt at the moment,40000,7600,40000,6000,0
+Market B,rounds,Referral loop,Invite prompt at group creation,prompt at the moment,25000,5000,25000,3750,0
+Market C,mixed,ASO and comparison pages,Comparison page for switchers,plain benefit,30000,2850,30000,2400,15000
+Market C,mixed,Partnerships,Student association table cards,curiosity gap,4000,330,4000,300,8000
+Market B,rounds,CRM reactivation,New Year message,fresh start,60000,4500,7000,420,6000

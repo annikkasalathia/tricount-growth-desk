@@ -74,7 +74,7 @@ def write_brief(week, perf, rec, loop, exps, v, moves, leads, idea):
     L += [f"| {e['name']} | **{e['verdict']}** | {e['reason']} |" for e in exps]
 
     L += ["", "## What customers are saying", "", f"{v['n']} reviews this week.", ""]
-    for kind, title in (("occasion", "Occasions"), ("pain", "Pains"), ("praise", "Praise")):
+    for kind, title in (("occasion", "Occasions"), ("pain", "Unhappy about"), ("praise", "Happy about")):
         top = v["counts"][kind].most_common(4)
         L.append(f"- **{title}:** " + (", ".join(f"{a}: {n} ({c})" for (a, n), c in top)
                                        if top else "none tagged"))
@@ -99,8 +99,8 @@ def write_check_sample(week, v):
          "Five reviews picked at random. Correct any wrong tag before trusting the counts.", ""]
     for r, t in v["check_sample"]:
         L.append(f"- \"{r['text']}\" ({r['app']}, {r['country']})  ")
-        L.append(f"  occasion: {t['occasion'] or '-'} · pain: {t['pain'] or '-'} · "
-                 f"praise: {t['praise'] or '-'} · switch: {t['switch']}")
+        L.append(f"  occasion: {t['occasion'] or '-'} · unhappy about: {t['pain'] or '-'} · "
+                 f"happy about: {t['praise'] or '-'} · switched: {t.get('switch_from') or t['switch']}")
     return "\n".join(L) + "\n"
 
 

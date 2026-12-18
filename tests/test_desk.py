@@ -51,10 +51,41 @@ class Experiments(unittest.TestCase):
 
 class Voice(unittest.TestCase):
     def test_rules_tag_occasion_pain_and_switch(self):
-        t = voice.tag("The per day limit ruined our trip. Switched to another app.")
+        t = voice.tag("The per day limit ruined our trip. Switched to Tikkie.", rating=1,
+                      app="Our app")
         self.assertIn("trip", t["occasion"])
         self.assertIn("daily limit", t["pain"])
-        self.assertTrue(t["switch"])
+        self.assertEqual(t["switch_from"], "tikkie")
+
+    def test_same_word_can_be_praise_or_pain(self):
+        happy = voice.tag("Converts foreign currency for you. Great app", rating=5, app="Tricount")
+        sad = voice.tag("The currency conversion is broken.", rating=1, app="Tricount")
+        self.assertIn("currency", happy["praise"])
+        self.assertEqual(happy["pain"], [])
+        self.assertIn("currency", sad["pain"])
+
+    def test_complaint_about_another_app_is_not_our_pain(self):
+        t = voice.tag("Was using Splitwise but it's getting greedy with lots of ads. "
+                      "This is awesome and it's free.", rating=5, app="Tricount")
+        self.assertEqual(t["pain"], [])
+        self.assertIn("splitwise: ads", t["about_other"])
+        self.assertIn("price", t["praise"])
+        self.assertEqual(t["switch_from"], "splitwise")
+
+    def test_taking_turns_is_spotted(self):
+        t = voice.tag("Great for deciding who's turn it is to pay for coffee.", rating=5,
+                      app="Splitwise")
+        self.assertIn("taking turns", t["occasion"])
+
+    def test_the_word_left_alone_is_not_a_switch(self):
+        t = voice.tag("It adds it as the first expense instead of the last one.", rating=3,
+                      app="Tricount")
+        self.assertFalse(t["switch"])
+
+    def test_hand_labelled_reviews_stay_mostly_right(self):
+        import findings
+        right, n = findings.accuracy()
+        self.assertGreaterEqual(min(right.values()), n - 2)
 
     def test_bad_model_answer_falls_back_to_rules(self):
         t = voice.tag("Free and fair for our flat.", llm=lambda prompt: "not json")
@@ -119,6 +150,53 @@ class EndToEnd(unittest.TestCase):
             for section in ("Three decisions", "Performance", "Experiments",
                             "What customers are saying", "Competitor moves", "possible causes"):
                 self.assertIn(section, text)
+
+
+
+class Forecast(unittest.TestCase):
+    plan = {"goal": 6.0,
+            "base": [{"name": "paid", "low": 3.0, "likely": 3.0, "high": 3.0001}],
+            "levers": [{"name": "sure", "chance": 1.0, "low": 3.5, "likely": 3.5, "high": 3.5001},
+                       {"name": "never", "chance": 0.0, "low": 9, "likely": 9, "high": 9.1}]}
+
+    def test_certain_lever_always_reaches_goal_and_zero_chance_never_counts(self):
+        import forecast
+        hit, mid, _ = forecast.chance_of_goal(self.plan)
+        self.assertEqual(hit, 1.0)
+        self.assertAlmostEqual(mid, 6.5, places=2)
+
+    def test_without_levers_the_goal_is_missed(self):
+        import forecast
+        hit, _, _ = forecast.chance_of_goal(self.plan, use_levers=False)
+        self.assertEqual(hit, 0.0)
+
+
+
+class Ledger(unittest.TestCase):
+    row = {"market": "M", "culture": "rounds", "lever": "CRM", "test": "t", "mechanism": "reciprocity",
+           "treated_n": "10000", "treated_active": "1000", "control_n": "10000",
+           "control_active": "600", "cost_eur": "800"}
+
+    def test_extra_users_and_cost_match_hand_calculation(self):
+        import ledger
+        m = ledger.measure(self.row)
+        self.assertAlmostEqual(m["extra"], 400)          # (10% - 6%) of 10,000
+        self.assertAlmostEqual(m["cost_each"], 2.0)      # EUR 800 / 400
+        self.assertEqual(m["sure"], "high")
+
+    def test_unsure_result_is_not_counted_for_a_mechanism(self):
+        import ledger
+        weak = ledger.measure(dict(self.row, treated_n="200", treated_active="14",
+                                   control_n="200", control_active="12"))
+        self.assertEqual(weak["sure"], "low")
+        self.assertIsNone(ledger.by_mechanism([weak])[0]["lift"])
+
+    def test_every_sample_test_names_a_known_mechanism(self):
+        import csv, json, ledger
+        known = json.loads((ledger.ROOT / "data/mechanisms.json").read_text())
+        with open(ledger.ROOT / "data/lever_results.csv", newline="") as f:
+            for r in csv.DictReader(f):
+                self.assertIn(r["mechanism"], known)
 
 
 if __name__ == "__main__":

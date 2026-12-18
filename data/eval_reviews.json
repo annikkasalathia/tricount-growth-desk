@@ -1,0 +1,136 @@
+[
+ {
+  "text": "This is the best.. Very happy to found this application and this is the best!",
+  "rating": 5,
+  "praise": [],
+  "pain": [],
+  "switch": false
+ },
+ {
+  "text": "Awesome App. Loved it, was using Splitwise but it’s getting greedy now and lots of ads to get paid version. This is awesome and it’s free. I am hooked up instantly. Thank you Dev",
+  "rating": 5,
+  "praise": [
+   "price"
+  ],
+  "pain": [],
+  "switch": true
+ },
+ {
+  "text": "Extraordinaria. Es una app extraordinaria, gratuita , e intuitiva. La recomiendo 100%",
+  "rating": 5,
+  "praise": [
+   "ease of use",
+   "price"
+  ],
+  "pain": [],
+  "switch": false
+ },
+ {
+  "text": "Excelente. Nada mejor que evitar calcular las cuentas cuando vas con tus amigos ratillas",
+  "rating": 5,
+  "praise": [
+   "calculation"
+  ],
+  "pain": [],
+  "switch": false
+ },
+ {
+  "text": "Love Tricount!. Used Tricount on a girl’s trip with 4 people. Could not have been easier. Love the simplicity and being able to adjust the amounts between participants.",
+  "rating": 5,
+  "praise": [
+   "ease of use"
+  ],
+  "pain": [],
+  "switch": false
+ },
+ {
+  "text": "Falta adaptar el icono al modo oscuro. La aplicación funciona muy bien y el modo oscuro está muy bien implementado. Solo echo en falta que el icono también se adapte",
+  "rating": 4,
+  "praise": [
+   "design"
+  ],
+  "pain": [],
+  "switch": false
+ },
+ {
+  "text": "Easy to use for foreign currency too. Ease of use and converts foreign currency to your home money for splitting. Great app",
+  "rating": 5,
+  "praise": [
+   "currency",
+   "ease of use"
+  ],
+  "pain": [],
+  "switch": false
+ },
+ {
+  "text": "The best expense splitting app. No contest.. From the UI to the automatic currency conversion, this app is incredible. A tiny learning curve, but once you get the hang of it, it’s incredible.",
+  "rating": 5,
+  "praise": [
+   "currency",
+   "design"
+  ],
+  "pain": [],
+  "switch": false
+ },
+ {
+  "text": "una mierda. esta aplicación es una maquina para sacar dinero mis amigas me han timado las odio",
+  "rating": 1,
+  "praise": [],
+  "pain": [],
+  "switch": false
+ },
+ {
+  "text": "Minor feature request. 1. Can you add an indicator if I am not involved in a group expense? Something that says that I am not part of an expense posted on a group without opening the expense entry.",
+  "rating": 4,
+  "praise": [],
+  "pain": [],
+  "switch": false
+ },
+ {
+  "text": "Correct that, please.. It makes no sense that when I add an expense from a past day, it adds it as the first expense of the day instead of the last one.",
+  "rating": 3,
+  "praise": [],
+  "pain": [],
+  "switch": false
+ },
+ {
+  "text": "Perfect substitute for Splitwise. As a Splitwise user for 10+ years, I recently switched to Tricount and love it!",
+  "rating": 5,
+  "praise": [],
+  "pain": [],
+  "switch": true
+ },
+ {
+  "text": "Worst split app ever. It doesn’t know calculations at all. Worse than a regular calculator.",
+  "rating": 1,
+  "praise": [],
+  "pain": [
+   "calculation"
+  ],
+  "switch": false
+ },
+ {
+  "text": "Great app. I used Tricount for my international trips with a friend. It was free to use, easy, easy and easy. Love it.",
+  "rating": 5,
+  "praise": [
+   "ease of use",
+   "price"
+  ],
+  "pain": [],
+  "switch": false
+ },
+ {
+  "text": "Efficient. I switched from Splitwise to here.",
+  "rating": 5,
+  "praise": [],
+  "pain": [],
+  "switch": true
+ },
+ {
+  "text": "Great Alternative to Splitwise. Love this app, one request devs please add a reoccurring expense feature! My girlfriend and I love using this app for day-to-day stu",
+  "rating": 5,
+  "praise": [],
+  "pain": [],
+  "switch": true
+ }
+]

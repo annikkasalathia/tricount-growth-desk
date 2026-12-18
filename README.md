@@ -48,9 +48,13 @@ See `reports/sample/` for both.
   peeking at a test and stopping when it looks good. The experiment guard will not read a
   result before the planned sample or end date, and it stops a winning test if a guardrail
   such as retention breaks.
-- **Tags are checked by a person.** Automatic tagging makes mistakes. In the sample data,
-  the review "free with no limit" is tagged as a complaint about limits. The check sample
-  exists to catch exactly that.
+- **Tags are checked by a person, and scored.** The first live run tagged "converts foreign
+  currency, great app" as a currency complaint, because the rules saw the word and not the
+  mood. The tagger now reads each part of a review separately, decides happy or unhappy from
+  the words around the topic (the star rating breaks a tie), and files complaints about
+  another app apart from complaints about this one. `data/eval_reviews.json` holds 16 reviews
+  labelled by hand; every findings report prints how many the tagger got right. The rules
+  were tuned on those 16, so the score on new reviews will be lower.
 - **Causes are leads, not conclusions.** The analyst lists every possible cause it finds.
   In the sample week it finds three for one cost increase. Choosing between them is a
   person's job, and the proposed test is how to find out.
@@ -82,12 +86,34 @@ are not kept. Keyword tagging works best on English reviews; use `--llm` for the
 - **Everything in `data/` is invented.** It is not Tricount's or anyone's real data. The
   sample reviews and competitor snapshots use placeholder names ("Our app", "Sample app A",
   "Sample app B") so that no invented review is attributed to a real product.
-- The calculations, the experiment rules, the tagging, the review parser and a full run are covered by 16 tests.
-- The live App Store lookup, the live review fetch and the language-model tagging are written
-  but have not had a live run yet.
+- The calculations, the experiment rules, the tagging, the review parser and a full run are covered by 26 tests.
+- The live review fetch has run once (18 December 2026): it returned 100 Tricount reviews
+  and nothing for the other apps. The fetch now retries and lists every app and country it
+  tried at the end of the report, so a gap is visible. The live App Store lookup and the
+  language-model tagging have not had a live run yet.
 - The weekly brief reads reviews from a file; `findings.py` fetches real ones.
 - Day-30 figures arrive 30 days late. A production version would add an early signal such
   as day-7 retention.
 - In a real team the CSV files would be replaced by scheduled queries on the data warehouse.
 
 Built by Annikka Salathia, with Claude as coding assistant.
+
+## Can the plan reach the goal?
+
+`python forecast.py` plays the year 20,000 times from the ranges in `data/levers.json` and
+writes `reports/forecast.md`: how often the plan reaches the goal, and which unknown matters
+most. Every input is an assumption until a test replaces it. With the first set of
+assumptions, paid and organic growth alone almost never reach 6M, the full plan reaches it
+in a little under half of the simulated years, and the size of organic growth is the number
+most worth measuring first. The output is only as good as the ranges that go in.
+
+## What is working, where, and why?
+
+`python ledger.py` reads test results that each hold back a control group
+(`data/lever_results.csv`) and writes `reports/ledger.md`. The first table is measured:
+the extra active users each lever added per market, and what each one cost. The second is
+inferred: every test names, before it starts, the behavioural mechanism it relies on
+(`data/mechanisms.json`: communal norms, reciprocity, curiosity gap, fair process and
+others, each with its source), so results can be grouped by idea and by culture. The sample
+numbers are invented to show the shape of the report and prove nothing.
+

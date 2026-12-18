@@ -1,0 +1,39 @@
+{
+  "_note": "The behavioural science behind each test. Every test names one of these before it starts, with a prediction that can be proved wrong. Applying a theory to a message is a hypothesis, not a fact.",
+  "communal norms": {
+    "source": "Clark & Mills (1979)",
+    "idea": "Close friends give without keeping accounts. Showing them a ledger makes the friendship feel like a transaction.",
+    "use": "Tell one person whose round it is. Never show the group who owes what."},
+  "reciprocity": {
+    "source": "Gouldner (1960)",
+    "idea": "People feel obliged to return what they have received.",
+    "use": "Frame the next payment as returning a favour: 'Sam got the last one.'"},
+  "curiosity gap": {
+    "source": "Loewenstein (1994)",
+    "idea": "A question that opens a small gap in what we know pulls us to close it.",
+    "use": "'Whose time is it to shine?' as the opening line, with the plain answer straight after."},
+  "warm glow": {
+    "source": "Andreoni (1990)",
+    "idea": "Giving feels good in itself.",
+    "use": "Present paying for friends as a moment to enjoy, not a debt to clear."},
+  "fair process": {
+    "source": "Thibaut & Walker (1975)",
+    "idea": "People accept an outcome more readily when they had a say in how it was decided.",
+    "use": "The group picks its own rule (by turns or by amount) and anyone can override it."},
+  "prompt at the moment": {
+    "source": "Gollwitzer (1999)",
+    "idea": "People act on an intention when a cue arrives at the right moment.",
+    "use": "Ask the creator to invite friends at the moment the group is created."},
+  "social proof": {
+    "source": "Cialdini (1984)",
+    "idea": "People follow what others like them are doing.",
+    "use": "'3 of your 4 friends have joined.'"},
+  "fresh start": {
+    "source": "Dai, Milkman & Riis (2014)",
+    "idea": "People take up new habits at landmarks in time: a new year, a new term, a new home.",
+    "use": "Reactivation messages at New Year and at the start of the academic year."},
+  "plain benefit": {
+    "source": "control message",
+    "idea": "No psychological mechanism: the message states what the product does.",
+    "use": "'Split the bill fairly.' The baseline every other message must beat."}
+}

@@ -8,31 +8,55 @@ starting point, not the truth.
 import csv
 import json
 import random
+import re
 from collections import Counter
 
 # Keyword rules cover English plus a few common French, Spanish, German and Dutch words.
 # They are a rough first pass. Use --llm for proper tagging in any language.
-TAGS = {
-    "occasion": {"trip": ["trip", "holiday", "travel", "vacation", "ski", "festival", "voyage",
-                          "vacances", "viaje", "vacaciones", "reise", "urlaub", "vakantie"],
-                 "flat": ["flat", "roommate", "housemate", "rent", "household", "groceries",
-                          "coloc", "loyer", "piso", "alquiler", "wg", "miete", "huisgeno"],
-                 "going out": ["dinner", "drinks", "restaurant", "night out", "bar",
-                               "resto", "cena", "essen", "etentje"],
-                 "event": ["wedding", "bachelor", "birthday", "gift", "mariage", "boda",
-                           "hochzeit", "geschenk", "cadeau", "bruiloft"]},
-    "pain": {"daily limit": ["limit", "per day", "paywall", "locked", "límite", "payant"],
-             "ads": ["ads", "advert", "pub ", "anuncio", "werbung", "reclame"],
-             "install friction": ["download", "install", "sign up", "account", "compte",
-                                  "cuenta", "konto", "registr"],
-             "sync or bugs": ["sync", "crash", "bug", "lost", "perdu", "error", "fehler"],
-             "currency": ["currency", "exchange rate", "devise", "moneda", "währung", "valuta"]},
-    "praise": {"free": ["free", "gratuit", "gratis", "kostenlos"],
-               "simple": ["simple", "easy", "quick", "facile", "fácil", "einfach", "makkelijk"],
-               "fair": ["fair", "no arguments", "no awkward", "argument", "équitable", "eerlijk"]},
-}
-SWITCH_WORDS = ["switched", "moved from", "left", "instead of", "used to use", "alternative",
-                "remplac", "cambi", "gewechselt", "overgestapt"]
+OCCASIONS = {"trip": ["trip", "holiday", "travel", "vacation", "ski", "festival", "voyage",
+                      "vacances", "viaje", "vacaciones", "reise", "urlaub", "vakantie"],
+             "flat": ["flatmate", "my flat", "our flat", "roommate", "housemate", "rent",
+                      "household", "groceries", "coloc", "loyer", "piso", "alquiler", "miete",
+                      "huisgeno"],
+             "going out": ["dinner", "drinks", "restaurant", "night out", "resto", "cena",
+                           "etentje"],
+             "event": ["wedding", "bachelor", "birthday", "gift", "mariage", "boda",
+                       "hochzeit", "geschenk", "cadeau", "bruiloft"],
+             "taking turns": ["whose turn", "who's turn", "who’s turn", "turn to pay",
+                              "take turns", "taking turns", "my round", "your round",
+                              "who should pay", "le toca", "qui le tour", "aan de beurt",
+                              "wer dran ist"],
+             "couple": ["girlfriend", "boyfriend", "partner", "husband", "wife", "novia",
+                        "novio", "copain", "copine", "freundin", "vriendin"]}
+
+# A topic is only a subject. Whether it is praise or a pain is decided afterwards,
+# from the words around it and, failing that, from the star rating.
+TOPICS = {"price": ["free", "gratuit", "gratis", "kostenlos", "paid version", "premium",
+                    "subscription", "paywall", "payant", "greedy"],
+          "ease of use": ["simple", "simplicity", "easy", "ease of use", "quick", "intuitiv",
+                          "facile", "fácil", "einfach", "makkelijk"],
+          "fairness": ["fair", "no arguments", "no awkward", "équitable", "eerlijk"],
+          "daily limit": ["daily limit", "per day", "locked", "límite"],
+          "ads": [" ads", "advert", "anuncio", "werbung", "reclame"],
+          "signing up": ["sign up", "create an account", "have to download", "register",
+                         "crear una cuenta", "créer un compte", "registrier"],
+          "sync or bugs": ["sync", "crash", "bug", "perdu", "fehler"],
+          "currency": ["currency", "exchange rate", "devise", "moneda", "währung", "valuta"],
+          "calculation": ["calculation", "calculat", "math", "calcul"],
+          "design": ["interface", "design", "dark mode", "modo oscuro", "icon", " ui "]}
+
+GOOD = ["love", "great", "best", "awesome", "perfect", "excellent", "incredible", "amazing",
+        "clean", "happy", "recommend", "hooked", "excelente", "extraordinari", "genial",
+        "muy bien", "super", "top", "parfait", "geweldig", "efficient", "could not have been easier"]
+BAD = ["worst", "worse", "hate", "greedy", "annoying", "useless", "broken", "terrible", "ruin", "lost", "error",
+       "makes no sense", "missing", "mierda", "timado", "odio", "falta", "nul", "schlecht",
+       "slecht", "lots of ads", "too many", "doesn’t", "doesn't", "can't", "cannot"]
+ASKS = ["please add", "can you add", "feature request", "would be nice", "wish", "echo en falta",
+        "correct that", "one request"]
+COMPETITORS = ["splitwise", "tikkie", "tricount", "settle up", "splid", "venmo"]
+SWITCH_PATTERNS = [r"switched (from|to)", r"moved from", r"alternative to", r"substitute for",
+                   r"replacement for", r"was using", r"used to use", r"instead of",
+                   r"user for \d+", r"cambi[ée] de", r"gewechselt von", r"overgestapt van"]
 
 
 def load_reviews(path):
@@ -40,27 +64,99 @@ def load_reviews(path):
         return list(csv.DictReader(f))
 
 
-def tag_with_rules(text):
-    t = text.lower()
-    tags = {kind: [name for name, words in groups.items() if any(w in t for w in words)]
-            for kind, groups in TAGS.items()}
-    tags["switch"] = any(w in t for w in SWITCH_WORDS)
-    return tags
+def _clauses(text):
+    """Cut a review into sentences, then into parts, so 'love it but the ads are
+    annoying' is judged twice. Returns a list of sentences, each a list of parts."""
+    out = []
+    for sentence in re.split(r"[.!?;\n]", text.lower()):
+        parts = re.split(r" but | however | although | pero | mais | aber | maar ", sentence)
+        parts = [p.strip() for p in parts if p.strip()]
+        if parts:
+            out.append(parts)
+    return out
 
 
-def tag(text, llm=None):
+def _mood(clause, rating):
+    """+1 happy, -1 unhappy, 0 unclear. Words in the clause win; stars break a tie."""
+    good = sum(w in clause for w in GOOD)
+    bad = sum(w in clause for w in BAD)
+    if good != bad:
+        return 1 if good > bad else -1
+    if rating is None:
+        return 0
+    return 1 if rating >= 4 else -1 if rating <= 2 else 0
+
+
+def tag_with_rules(text, rating=None, app=None):
+    """Tag one review.
+
+    praise and pain are about the app being reviewed. Anything said about another app
+    in the same clause goes to about_other, so 'Splitwise has too many ads' is not
+    counted as an ads problem for the app the review was left on.
+    """
+    rating = int(rating) if rating not in (None, "") else None
+    own = (app or "").lower()
+    t = " " + text.lower() + " "
+    out = {"occasion": [n for n, ws in OCCASIONS.items() if any(w in t for w in ws)],
+           "praise": [], "pain": [], "asks": [], "about_other": [], "switch": False,
+           "switch_from": None}
+    for sentence in _clauses(text):
+        subject = None                      # which other app this sentence is talking about
+        for c in sentence:
+            c = " " + c + " "
+            named = [x for x in COMPETITORS if x in c and x != own]
+            if named:
+                subject = named[0]
+            elif own and own in c or " this " in c:
+                subject = None              # back to the app being reviewed
+            mood = _mood(c, rating)
+            if any(a in c for a in ASKS):
+                out["asks"].append(c.strip()[:80])
+            for topic, words in TOPICS.items():
+                if not any(w in c for w in words):
+                    continue
+                if subject and mood <= 0:
+                    out["about_other"].append(f"{subject}: {topic}")
+                elif mood > 0:
+                    out["praise"].append(topic)
+                elif mood < 0:
+                    out["pain"].append(topic)
+            if named and any(re.search(p, c) for p in SWITCH_PATTERNS):
+                out["switch"], out["switch_from"] = True, named[0]
+    whole = text.lower()
+    if not out["switch"]:
+        others = [x for x in COMPETITORS if x in whole and x != own]
+        if others and any(re.search(p, whole) for p in SWITCH_PATTERNS):
+            out["switch"], out["switch_from"] = True, others[0]
+        elif re.search(r"\bswitched\b|\bmoved from\b|overgestapt|gewechselt", whole):
+            out["switch"] = True        # clear verb, but the other app is not named
+    out["asks"] = out["asks"][:1]       # one request per review is enough to count it
+    for k in ("praise", "pain", "about_other"):
+        out[k] = sorted(set(out[k]))
+    out["pain"] = [x for x in out["pain"] if x not in out["praise"]] if (rating or 0) >= 4 else out["pain"]
+    return out
+
+
+def tag(text, llm=None, rating=None, app=None):
     """Use the language model if one is supplied and it answers well; else the rules."""
     if llm:
         prompt = ("Tag this app review. Reply with JSON only, with keys occasion, pain, praise "
-                  "(lists chosen from " + json.dumps({k: list(v) for k, v in TAGS.items()}) +
-                  ") and switch (true if the writer changed apps).\nReview: " + text)
+                  "(lists; occasion from " + json.dumps(list(OCCASIONS)) + ", praise and pain from "
+                  + json.dumps(list(TOPICS)) + "; praise = the writer is happy about it, pain = "
+                  "unhappy about it, both only for " + str(app or "the reviewed app") +
+                  "), about_other (complaints about a different app, as 'app: topic'), asks "
+                  "(feature requests), switch (true only if the writer says they changed apps) "
+                  "and switch_from (the app they left, or null).\nStars: " + str(rating) +
+                  "\nReview: " + text)
         try:
             out = json.loads(llm(prompt))
             if all(k in out for k in ("occasion", "pain", "praise", "switch")):
+                for k, v in (("asks", []), ("about_other", []), ("switch_from", None)):
+                    out.setdefault(k, v)
                 return out
         except Exception:
             pass   # any failure falls back to the rules, so the brief never breaks
-    return tag_with_rules(text)
+    return tag_with_rules(text, rating, app)
 
 
 def summarise(reviews, week_dates, llm=None, seed=7):
@@ -69,7 +165,7 @@ def summarise(reviews, week_dates, llm=None, seed=7):
     counts = {"occasion": Counter(), "pain": Counter(), "praise": Counter()}
     switches, tagged = [], []
     for r in this:
-        t = tag(r["text"], llm)
+        t = tag(r["text"], llm, r.get("rating"), r.get("app"))
         tagged.append((r, t))
         for kind in counts:
             for name in t[kind]:
