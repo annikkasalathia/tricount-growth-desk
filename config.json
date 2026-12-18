@@ -1,0 +1,9 @@
+{
+  "apps": [
+    {"name": "Tricount", "id": 349866256},
+    {"name": "Splitwise", "id": 458023433},
+    {"name": "Tikkie", "id": 1112935685}
+  ],
+  "countries": ["nl", "gb", "us", "fr", "es", "de"],
+  "review_pages": 2
+}
