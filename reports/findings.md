@@ -2,17 +2,21 @@
 
 _Source: Apple's public App Store review feed, 2026-12-18. Tagged with keyword rules. Counts are a first pass: check the sample at the end before quoting them._
 
-**Tagger check:** against 16 hand-labelled reviews it got praise right on 16, pains on 16 and switching on 16. The rules were tuned on those same reviews, so expect it to do worse on new ones.
+**Tagger check, the 16 reviews the rules were first written on:** praise 16 of 16, pain 16 of 16, switch 16 of 16.
+**Tagger check, 15 reviews picked at random from the first full live run:** occasion 15 of 15, praise 15 of 15, pain 14 of 15, prefers other 15 of 15.
+
+The rules have been corrected against both sets, so expect lower scores on reviews it has never seen. Keyword rules miss many languages and phrasings: a count here is a floor, not a total.
 
 ## Tricount
 
 539 reviews, 29% with one or two stars.
 
-- **Occasions mentioned:** trip (114), flat (31), couple (7), going out (6), event (2)
-- **Happy about:** ease of use (94), price (24), design (23), calculation (14), currency (9)
-- **Unhappy about:** ease of use (22), calculation (15), design (10), sync or bugs (9), price (9)
+- **Occasions mentioned:** trip (110), flat (15), couple (7), going out (2), event (2)
+- **Happy about:** ease of use (95), price (24), design (22), calculation (12), currency (9)
+- **Unhappy about:** ease of use (24), calculation (18), design (13), price (9), sync or bugs (6)
 - **Complaints about other apps, left here:** splitwise: currency (1), splitwise: ads (1), splitwise: price (1)
-- **Feature requests spotted:** 16
+- **Unhappy reviewers pointing to another app as better:** none tagged
+- **Feature requests spotted:** 15
 - **Say they switched apps:** 8 (from splitwise 7, venmo 1)
     - "Great Alternative to Splitwise. Love this app, one request devs please add a reoccurring expense feature! My girlfriend and I love using this for day-to-day stu" (US, 5 stars)
     - "Efficient. I switched from Splitwise to here." (US, 5 stars)
@@ -22,10 +26,11 @@ _Source: Apple's public App Store review feed, 2026-12-18. Tagged with keyword r
 
 600 reviews, 53% with one or two stars.
 
-- **Occasions mentioned:** trip (128), flat (36), going out (7), couple (6)
-- **Happy about:** ease of use (90), price (23), fairness (11), calculation (10), design (8)
-- **Unhappy about:** price (101), daily limit (36), ads (30), ease of use (26), calculation (10)
-- **Complaints about other apps, left here:** tricount: price (4), tricount: ease of use (2), settle up: price (1), tricount: design (1), splid: price (1)
+- **Occasions mentioned:** trip (124), flat (10), going out (6), couple (6)
+- **Happy about:** ease of use (90), price (21), daily limit (9), calculation (8), design (7)
+- **Unhappy about:** price (101), daily limit (88), ease of use (48), ads (30), design (10)
+- **Complaints about other apps, left here:** tricount: ease of use (1), tricount: price (1)
+- **Unhappy reviewers pointing to another app as better:** tricount: price (3), settle up: design (1), settle up: ease of use (1), settle up: daily limit (1), settle up: price (1)
 - **Feature requests spotted:** 1
 - **Say they switched apps:** 3 (from not named 2, tricount 1)
     - "Can’t use app anymore unless I pay. App used to be great but for a while it has become unusable because you can’t add expenses without waiting for 10 seconds or" (NL, 2 stars)
@@ -36,10 +41,11 @@ _Source: Apple's public App Store review feed, 2026-12-18. Tagged with keyword r
 
 126 reviews, 29% with one or two stars.
 
-- **Occasions mentioned:** trip (1), flat (1)
-- **Happy about:** ease of use (22), design (1)
-- **Unhappy about:** price (1), ease of use (1), signing up (1), sync or bugs (1)
+- **Occasions mentioned:** none tagged
+- **Happy about:** ease of use (24), daily limit (1), design (1)
+- **Unhappy about:** ease of use (3), price (1), signing up (1), sync or bugs (1)
 - **Complaints about other apps, left here:** none tagged
+- **Unhappy reviewers pointing to another app as better:** none tagged
 - **Feature requests spotted:** 0
 - **Say they switched apps:** 0
 
@@ -58,25 +64,25 @@ Fifteen reviews picked at random. If several tags are wrong, do not trust the co
 - "Love Tricount!. Used Tricount on a girl’s trip with 4 people. Could not have been easier. Love the simplicity and being able to adjust the amounts between participants." (Tricount, US)  
   5 stars · occasion: ['trip'] · happy about: ['ease of use'] · unhappy about: - · other apps: - · switched: False
 - "Funktioniert toll. Ist ne Klasse App für unsere WG. Schnell und einfach Ausgabe eingegeben und durch die hinterlegte Bankverbindung direkt bezahlt.  Kann ich nur jedem empfehlen, der Mitbewohner hat. " (Splitwise, DE)  
-  5 stars · occasion: ['trip'] · happy about: ['ease of use'] · unhappy about: - · other apps: - · switched: False
+  5 stars · occasion: ['trip', 'flat'] · happy about: ['ease of use'] · unhappy about: - · other apps: - · switched: False
 - "what happened ?. The calculations are just very basically wrong. Updated the app to latest … created new tricount, nothing worked. You might want to look at it seriously. In its current state the app " (Tricount, US)  
-  1 stars · occasion: ['flat'] · happy about: - · unhappy about: ['calculation', 'ease of use'] · other apps: - · switched: False
+  1 stars · occasion: - · happy about: - · unhappy about: ['calculation'] · other apps: - · switched: False
 - "Pain in neck. No guidance about how to pay in-app. Confusing through third-party app payment such as  PayPal (did not allow, no guidance, no assistance in help Center), no mentioning about Zelle. Havi" (Splitwise, US)  
-  2 stars · occasion: - · happy about: - · unhappy about: - · other apps: - · switched: False
+  2 stars · occasion: - · happy about: - · unhappy about: ['ease of use'] · other apps: - · switched: False
 - "Niet echt duidelijk. Blinkt niet uit door duidelijkheid  Ik doe maar wat en gok meestal goed -:)" (Tikkie, NL)  
-  3 stars · occasion: - · happy about: - · unhappy about: - · other apps: - · switched: False
+  3 stars · occasion: - · happy about: - · unhappy about: ['ease of use'] · other apps: - · switched: False
 - "Utilissimo!. Veramente utile in tutte le situazione dove bisogna condividere delle spese. Lo consiglio a tutti" (Tricount, GB)  
   5 stars · occasion: - · happy about: - · unhappy about: - · other apps: - · switched: False
 - "Used to be nice. But now they want money, 4 expenses a day… there are free apps like Tricount. Sad, have been using this app for years" (Splitwise, DE)  
-  1 stars · occasion: - · happy about: - · unhappy about: - · other apps: ['tricount: price'] · switched: False
+  1 stars · occasion: - · happy about: - · unhappy about: ['daily limit'] · other apps: - · switched: False
 - "Bad CX. Terrible user experience. The app is unintuitive and the logic behind how expenses are assigned and divided is often hard to follow. If I have to waste time figuring out who owes what, I might" (Tricount, DE)  
   1 stars · occasion: - · happy about: - · unhappy about: ['ease of use'] · other apps: - · switched: False
 - "Might change to another app thanks to the "new version". I sticked to this app due to all the good features the 'old version' used to have. It used to help me getting a clear whole picture of the whol" (Tricount, GB)  
   1 stars · occasion: - · happy about: - · unhappy about: - · other apps: - · switched: False
 - "Not Accurate. The UX is great and worked fine in the beginning, but as it started growing with our household to keep expenses tracked between roommates we realized it’s not accurate at all! The Math i" (Tricount, US)  
-  3 stars · occasion: ['flat'] · happy about: - · unhappy about: - · other apps: - · switched: False
+  3 stars · occasion: ['flat'] · happy about: ['design'] · unhappy about: ['calculation'] · other apps: - · switched: False
 - "Version gratuite archi limitée. Je comprends la contrainte d’être rentable mais là ça va beaucoup trop loin : limite à un ajout de 4 dépenses par jour, 10s d’attente à chaque dépense, wtf, c’est inuti" (Splitwise, FR)  
-  2 stars · occasion: ['flat'] · happy about: - · unhappy about: ['ease of use', 'price'] · other apps: - · switched: False
+  2 stars · occasion: - · happy about: - · unhappy about: ['daily limit', 'ease of use', 'price'] · other apps: - · switched: False
 
 ## What was fetched
 
