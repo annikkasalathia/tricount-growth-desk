@@ -3,12 +3,12 @@
 Five reviews picked at random. Correct any wrong tag before trusting the counts.
 
 - "Paywall and ads. We left after the update." (Sample app B, ES)  
-  occasion: - · pain: ['daily limit', 'ads'] · praise: - · switch: True
+  occasion: - · unhappy about: ['ads', 'price'] · happy about: - · switched: False
 - "Moved from another app because this one is free with no limit. Easy." (Our app, ES)  
-  occasion: - · pain: ['daily limit'] · praise: ['free', 'simple'] · switch: True
+  occasion: - · unhappy about: - · happy about: ['ease of use', 'price'] · switched: True
 - "Switched last week. No arguments about rent any more." (Our app, ES)  
-  occasion: ['flat'] · pain: - · praise: ['fair'] · switch: True
+  occasion: ['flat'] · unhappy about: - · happy about: ['fairness'] · switched: True
 - "Free and fair. Our whole flat uses it." (Our app, ES)  
-  occasion: ['flat'] · pain: - · praise: ['free', 'fair'] · switch: False
+  occasion: - · unhappy about: - · happy about: ['fairness', 'price'] · switched: False
 - "New version locked adding expenses behind a paywall. Limit of a few per day." (Sample app B, ES)  
-  occasion: - · pain: ['daily limit'] · praise: - · switch: False
+  occasion: - · unhappy about: ['daily limit', 'price'] · happy about: - · switched: False
