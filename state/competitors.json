@@ -3,7 +3,7 @@
     "name": "tricount - Uitgaven delen",
     "version": "14.8.0",
     "rating": 4.7,
-    "ratings": 1327,
+    "ratings": 1331,
     "released": "2026-12-18",
     "notes": "Here's what's new:\n\n\u2022 A bunch of other small fixes and improvements to upgrade your overall experience."
   },
@@ -11,7 +11,7 @@
     "name": "tricount: Split & Settle Bills",
     "version": "14.8.0",
     "rating": 4.84,
-    "ratings": 6596,
+    "ratings": 6602,
     "released": "2026-12-18",
     "notes": "Here's what's new:\n\n\u2022 A bunch of other small fixes and improvements to upgrade your overall experience."
   },
@@ -19,7 +19,7 @@
     "name": "tricount: Split & Settle Bills",
     "version": "14.8.0",
     "rating": 4.88,
-    "ratings": 7923,
+    "ratings": 7937,
     "released": "2026-12-18",
     "notes": "Here's what's new:\n\n\u2022 A bunch of other small fixes and improvements to upgrade your overall experience."
   },
@@ -27,7 +27,7 @@
     "name": "tricount: compte entre amis",
     "version": "14.8.0",
     "rating": 4.83,
-    "ratings": 100152,
+    "ratings": 100306,
     "released": "2026-12-18",
     "notes": "Here's what's new:\n\n\u2022 A bunch of other small fixes and improvements to upgrade your overall experience."
   },
@@ -35,7 +35,7 @@
     "name": "tricount - Gastos compartidos",
     "version": "14.8.0",
     "rating": 4.83,
-    "ratings": 47470,
+    "ratings": 47594,
     "released": "2026-12-18",
     "notes": "Here's what's new:\n\n\u2022 A bunch of other small fixes and improvements to upgrade your overall experience."
   },
@@ -43,55 +43,55 @@
     "name": "tricount - Ausgaben teilen",
     "version": "14.8.0",
     "rating": 4.77,
-    "ratings": 15559,
+    "ratings": 15579,
     "released": "2026-12-18",
     "notes": "Here's what's new:\n\n\u2022 A bunch of other small fixes and improvements to upgrade your overall experience."
   },
   "Splitwise|nl": {
     "name": "Splitwise",
-    "version": "26.12.1",
+    "version": "26.12.2",
     "rating": 3.33,
     "ratings": 539,
-    "released": "2026-12-09",
-    "notes": "Various fixes and improvements."
+    "released": "2026-12-20",
+    "notes": "Better support for iPhone Duo"
   },
   "Splitwise|gb": {
     "name": "Splitwise",
-    "version": "26.12.1",
+    "version": "26.12.2",
     "rating": 4.21,
-    "ratings": 7903,
-    "released": "2026-12-09",
-    "notes": "Various fixes and improvements."
+    "ratings": 7917,
+    "released": "2026-12-20",
+    "notes": "Better support for iPhone Duo"
   },
   "Splitwise|us": {
     "name": "Splitwise",
     "version": "26.12.1",
     "rating": 4.04,
-    "ratings": 30413,
+    "ratings": 30450,
     "released": "2026-12-09",
     "notes": "Various fixes and improvements."
   },
   "Splitwise|fr": {
     "name": "Splitwise",
-    "version": "26.12.1",
+    "version": "26.12.2",
     "rating": 3.96,
     "ratings": 506,
-    "released": "2026-12-09",
-    "notes": "Various fixes and improvements."
+    "released": "2026-12-20",
+    "notes": "Better support for iPhone Duo"
   },
   "Splitwise|es": {
     "name": "Splitwise",
-    "version": "26.12.1",
+    "version": "26.12.2",
     "rating": 4.31,
-    "ratings": 4517,
-    "released": "2026-12-09",
-    "notes": "Various fixes and improvements."
+    "ratings": 4522,
+    "released": "2026-12-20",
+    "notes": "Better support for iPhone Duo"
   },
   "Splitwise|de": {
     "name": "Splitwise",
     "version": "26.12.1",
     "rating": 4.27,
-    "ratings": 10323,
+    "ratings": 10338,
     "released": "2026-12-09",
     "notes": "Various fixes and improvements."
   },
@@ -99,7 +99,7 @@
     "name": "Tikkie",
     "version": "7.18.0",
     "rating": 4.76,
-    "ratings": 377376,
+    "ratings": 378722,
     "released": "2026-12-07",
     "notes": "Tijd voor een nieuwe update! Met nieuwe filters vind je nog sneller de beste deals bij jouw favoriete supermarkt of eentje in de buurt. Ook heeft de onboarding een upgrade gekregen en hebben we wat bugs gefixt. Update Tikkie daarom snel naar de nieuwste versie."
   },
@@ -108,7 +108,7 @@
     "name": "Tikkie",
     "version": "7.18.0",
     "rating": 4.82,
-    "ratings": 1627,
+    "ratings": 1631,
     "released": "2026-12-07",
     "notes": "Time for a new update! With new filters, you can find the best deals at your favourite or closest supermarket, even faster. We\u2019ve also upgraded the app\u2019s onboarding process and fixed a few bugs. So be sure to update Tikkie to the latest version straight away."
   },
@@ -118,7 +118,7 @@
     "name": "Tikkie",
     "version": "7.18.0",
     "rating": 4.75,
-    "ratings": 866,
+    "ratings": 870,
     "released": "2026-12-07",
     "notes": "Tijd voor een nieuwe update! Met nieuwe filters vind je nog sneller de beste deals bij jouw favoriete supermarkt of eentje in de buurt. Ook heeft de onboarding een upgrade gekregen en hebben we wat bugs gefixt. Update Tikkie daarom snel naar de nieuwste versie."
   }
